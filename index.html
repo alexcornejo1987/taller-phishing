@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="es-CL">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="Ojo de Halcón Chile: simulador educativo de phishing con 34 casos ficticios en seis canales. Material de entrenamiento, no es una app real.">
+  <meta name="theme-color" content="#0B1220">
+  <meta name="referrer" content="no-referrer">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230B1220'/%3E%3Ccircle cx='32' cy='32' r='21' fill='none' stroke='%23F5B301' stroke-width='3'/%3E%3Cellipse cx='32' cy='32' rx='15' ry='7.5' fill='%23F5B301'/%3E%3Ccircle cx='32' cy='32' r='4.5' fill='%230B1220'/%3E%3C/svg%3E">
+  <title>Ojo de Halcón Chile — Simulador de entrenamiento</title>
+
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/gmail.css">
+  <link rel="stylesheet" href="css/sms.css">
+  <link rel="stylesheet" href="css/whatsapp.css">
+  <link rel="stylesheet" href="css/instagram.css">
+  <link rel="stylesheet" href="css/freefire.css">
+  <link rel="stylesheet" href="css/bancoestado.css">
+</head>
+<body class="skin-gmail" data-canal="gmail">
+
+  <!-- Marco perimetral obligatorio: queda por encima de la interfaz y no captura clics. -->
+  <div class="sim-frame" aria-hidden="true">
+    <span class="sim-frame__label">SIMULADOR DE ENTRENAMIENTO — NO ES UNA APP REAL</span>
+  </div>
+
+  <a class="skip-link" href="#app">Saltar al contenido</a>
+
+  <div class="app-chrome" id="app-chrome">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand__mark" aria-hidden="true">
+          <svg viewBox="0 0 48 48" role="img" focusable="false">
+            <circle cx="24" cy="24" r="21" fill="#0B1220" stroke="#F5B301" stroke-width="2"/>
+            <path d="M7 24c5.5-7.5 28.5-7.5 34 0-5.5 7.5-28.5 7.5-34 0Z" fill="#F5B301"/>
+            <circle cx="24" cy="24" r="6.2" fill="#0B1220"/>
+            <circle cx="24" cy="24" r="2.4" fill="#F5B301"/>
+            <path d="M24 4v4M24 40v4M4 24h4M40 24h4" stroke="#F5B301" stroke-width="1.6" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span class="brand__text">
+          <strong>🦅 Ojo de Halcón Chile</strong>
+          <span>Simulador de entrenamiento</span>
+        </span>
+      </div>
+
+      <div class="topbar__actions">
+        <div class="score" aria-live="polite" aria-label="Contador global de aciertos">
+          <span class="score__label">Aciertos:</span>
+          <strong id="score-value">0</strong><span class="score__total">/<span id="score-total">34</span></span>
+        </div>
+        <button class="btn btn--reset" id="btn-reset" type="button" aria-label="Reiniciar puntaje y casos">
+          <span aria-hidden="true">↻</span> Reiniciar
+        </button>
+      </div>
+    </header>
+
+    <nav class="tabs" aria-label="Canales del simulador" role="tablist">
+      <button class="tab is-active" id="tab-gmail" role="tab" aria-selected="true" aria-controls="panel-gmail" data-canal="gmail" type="button">
+        <span class="tab__icon" aria-hidden="true">📧</span> Correo
+      </button>
+      <button class="tab" id="tab-sms" role="tab" aria-selected="false" aria-controls="panel-sms" data-canal="sms" type="button">
+        <span class="tab__icon" aria-hidden="true">📩</span> SMS
+      </button>
+      <button class="tab" id="tab-whatsapp" role="tab" aria-selected="false" aria-controls="panel-whatsapp" data-canal="whatsapp" type="button">
+        <span class="tab__icon" aria-hidden="true">💬</span> WhatsApp
+      </button>
+      <button class="tab" id="tab-instagram" role="tab" aria-selected="false" aria-controls="panel-instagram" data-canal="instagram" type="button">
+        <span class="tab__icon" aria-hidden="true">📸</span> Instagram
+      </button>
+      <button class="tab" id="tab-freefire" role="tab" aria-selected="false" aria-controls="panel-freefire" data-canal="freefire" type="button">
+        <span class="tab__icon" aria-hidden="true">🎮</span> Free Fire
+      </button>
+      <button class="tab" id="tab-bancoestado" role="tab" aria-selected="false" aria-controls="panel-bancoestado" data-canal="bancoestado" type="button">
+        <span class="tab__icon" aria-hidden="true">🏦</span> BancoEstado
+      </button>
+    </nav>
+  </div>
+
+  <main id="app">
+
+    <!-- ══════════════ GMAIL ══════════════ -->
+    <section class="skin skin--gmail" id="panel-gmail" data-canal="gmail" data-vista="lista" role="tabpanel" aria-labelledby="tab-gmail">
+      <div class="gmail-app app-shell">
+        <header class="gmail-topbar">
+          <button class="icon-btn gmail-menu" id="gmail-menu" type="button" aria-label="Abrir menú de carpetas" aria-expanded="false" aria-controls="gmail-sidebar"><span class="ico" data-icon="menu"></span></button>
+          <div class="gmail-brand">
+            <span class="gmail-brand__logo" aria-hidden="true" data-icon="gmLogo"></span>
+            <span class="gmail-brand__name">Gmail</span>
+          </div>
+          <label class="gmail-search">
+            <span class="sr-only">Buscar en el correo (demostración)</span>
+            <span class="gmail-search__icon" aria-hidden="true"><span class="ico ico--sm" data-icon="search"></span></span>
+            <input type="search" placeholder="Buscar en el correo electrónico" readonly autocomplete="off">
+            <span class="gmail-search__tune" aria-hidden="true"><span class="ico ico--sm" data-icon="tune"></span></span>
+          </label>
+          <div class="gmail-topbar__right">
+            <button class="icon-btn" type="button" data-demo="La ayuda es decorativa en el simulador." aria-label="Ayuda (demostración)"><span class="ico" data-icon="help"></span></button>
+            <button class="icon-btn" type="button" data-demo="Los ajustes son decorativos en el simulador." aria-label="Ajustes (demostración)"><span class="ico" data-icon="settings"></span></button>
+            <button class="icon-btn" type="button" data-demo="Las aplicaciones de Google son decorativas en el simulador." aria-label="Aplicaciones de Google (demostración)"><span class="ico" data-icon="grid"></span></button>
+            <span class="gmail-avatar" aria-hidden="true">a</span>
+          </div>
+        </header>
+        <div class="gmail-sidebar-backdrop" id="gmail-sidebar-backdrop" hidden></div>
+
+        <aside class="gmail-sidebar" id="gmail-sidebar" aria-label="Carpetas del correo de entrenamiento">
+          <button class="gmail-compose" type="button" data-demo="Redactar está desactivado: este correo es de entrenamiento.">
+            <span class="gmail-compose__icon" aria-hidden="true"><span class="ico" data-icon="pencilSquare"></span></span> Redactar
+          </button>
+          <nav class="gmail-folders" aria-label="Carpetas">
+            <button class="gmail-folder is-active" type="button" data-demo="Estás en Recibidos. Las carpetas son decorativas en el simulador.">
+              <span class="gmail-folder__icon" aria-hidden="true"><span class="ico" data-icon="iconBoxGmail"></span></span> Recibidos
+              <span class="gmail-folder__count" id="gmail-count">10</span>
+            </button>
+            <button class="gmail-folder" type="button" data-demo="Destacados es decorativo en el simulador.">
+              <span class="gmail-folder__icon" aria-hidden="true"><span class="ico" data-icon="star"></span></span> Destacados
+            </button>
+            <button class="gmail-folder" type="button" data-demo="Pospuestos es decorativo en el simulador.">
+              <span class="gmail-folder__icon" aria-hidden="true"><span class="ico" data-icon="clock"></span></span> Pospuestos
+            </button>
+            <button class="gmail-folder" type="button" data-demo="Enviados es decorativo en el simulador.">
+              <span class="gmail-folder__icon" aria-hidden="true"><span class="ico" data-icon="send"></span></span> Enviados
+            </button>
+            <button class="gmail-folder" type="button" data-demo="Borradores es decorativo en el simulador.">
+              <span class="gmail-folder__icon" aria-hidden="true"><span class="ico" data-icon="draftDoc"></span></span> Borradores
+            </button>
+            <button class="gmail-folder" type="button" data-demo="Compras es decorativo en el simulador.">
+              <span class="gmail-folder__icon" aria-hidden="true"><span class="ico" data-icon="bag"></span></span> Compras
+            </button>
+            <button class="gmail-folder" type="button" data-demo="Más carpetas es decorativo en el simulador.">
+              <span class="gmail-folder__icon" aria-hidden="true"><span class="ico" data-icon="chevDown"></span></span> Más
+            </button>
+          </nav>
+          <div class="gmail-labels">
+            <span>Etiquetas</span>
+            <button type="button" data-demo="Crear etiquetas es decorativo en el simulador." aria-label="Crear etiqueta (demostración)">+</button>
+          </div>
+          <div class="gmail-sidebar__foot">
+            <span class="training-chip">MODO ENTRENAMIENTO</span>
+            <p>Nada se envía a un servidor.</p>
+          </div>
+        </aside>
+
+        <div class="gmail-main">
+          <div class="gmail-list-pane pane pane--list">
+            <div class="gmail-tabs" role="tablist" aria-label="Categorías del correo (demostración)">
+              <button class="gmail-tab is-active" type="button" role="tab" aria-selected="true"><span class="ico ico--sm" data-icon="iconBoxGmail" aria-hidden="true"></span> Principal</button>
+              <button class="gmail-tab" type="button" role="tab" aria-selected="false" data-demo="Las categorías son decorativas en el simulador; todos los casos están en Principal."><span class="ico ico--sm" data-icon="tag" aria-hidden="true"></span> Promociones <span class="gmail-tab__badge gmail-tab__badge--green">2 nuevas</span></button>
+              <button class="gmail-tab" type="button" role="tab" aria-selected="false" data-demo="Las categorías son decorativas en el simulador; todos los casos están en Principal."><span class="ico ico--sm" data-icon="waCommunity" aria-hidden="true"></span> Social <span class="gmail-tab__badge gmail-tab__badge--blue">1 nueva</span></button>
+              <button class="gmail-tab" type="button" role="tab" aria-selected="false" data-demo="Las categorías son decorativas en el simulador; todos los casos están en Principal."><span class="ico ico--sm" data-icon="igInfo" aria-hidden="true"></span> Notificaciones <span class="gmail-tab__badge gmail-tab__badge--orange">2 nuevas</span></button>
+            </div>
+            <div class="gmail-toolbar">
+              <span class="gmail-check" aria-hidden="true"><span class="gmail-check__box"></span></span>
+              <button class="gmail-toolbtn" type="button" data-demo="Actualizar es decorativo en el simulador." aria-label="Actualizar (demostración)"><span class="ico" data-icon="reload"></span></button>
+              <button class="gmail-toolbtn" type="button" data-demo="Más opciones es decorativo en el simulador." aria-label="Más opciones (demostración)"><span class="ico" data-icon="moreV"></span></button>
+              <span class="gmail-toolbar__progress" id="gmail-progress">0 de 10 resueltos</span>
+            </div>
+            <div class="case-list" id="gmail-list" aria-label="Lista de correos de entrenamiento"></div>
+            <div class="gmail-list-foot">Entrenamiento · correos ficticios · nada se envía</div>
+          </div>
+
+          <div class="gmail-detail-pane pane pane--detail" id="gmail-detail">
+            <div class="empty-state">
+              <span class="empty-state__icon" aria-hidden="true">📬</span>
+              <h2>Selecciona un correo</h2>
+              <p>Revisa remitente, dirección real, enlaces y tono del mensaje antes de decidir.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <footer class="legal-footer">Material educativo. Marcas usadas solo con fines pedagógicos. Nada se envía a ningún servidor.</footer>
+    </section>
+
+    <!-- ══════════════ SMS ══════════════ -->
+    <section class="skin skin--sms" id="panel-sms" data-canal="sms" data-vista="lista" role="tabpanel" aria-labelledby="tab-sms" hidden>
+      <div class="sms-app app-shell">
+        <div class="sms-list-pane pane pane--list">
+          <div class="sms-list-head">
+            <h2>Mensajes</h2>
+            <span class="pane-progress" id="sms-progress">0 de 6</span>
+          </div>
+          <div class="sms-search" role="search" aria-label="Buscar conversaciones (demostración)">
+            <span class="ico ico--sm" data-icon="search" aria-hidden="true"></span>
+            <span>Buscar</span>
+          </div>
+          <div class="case-list" id="sms-list" aria-label="Conversaciones SMS de entrenamiento"></div>
+          <div class="sms-list-foot">Entrenamiento · elige una conversación para revisarla</div>
+        </div>
+        <div class="sms-chat-pane pane pane--detail" id="sms-detail">
+          <div class="empty-state">
+            <span class="empty-state__icon" aria-hidden="true">💬</span>
+            <h2>Selecciona una conversación</h2>
+            <p>Los mensajes son ficticios. Revisa el remitente, el enlace y lo que te piden.</p>
+          </div>
+        </div>
+      </div>
+      <footer class="legal-footer">Material educativo. Marcas usadas solo con fines pedagógicos. Nada se envía a ningún servidor.</footer>
+    </section>
+
+    <!-- ══════════════ WHATSAPP ══════════════ -->
+    <section class="skin skin--whatsapp" id="panel-whatsapp" data-canal="whatsapp" data-vista="lista" role="tabpanel" aria-labelledby="tab-whatsapp" hidden>
+      <div class="wa-app app-shell">
+        <div class="wa-titlebar">
+          <div class="wa-titlebar__brand">
+            <span class="wa-titlebar__logo" aria-hidden="true"><span class="ico ico--sm" data-icon="waLogo"></span></span>
+            <span>WhatsApp</span>
+          </div>
+          <div class="wa-titlebar__controls" aria-hidden="true"><span>─</span><span>▢</span><span>✕</span></div>
+        </div>
+        <nav class="wa-rail" aria-label="Secciones de WhatsApp (demostración)">
+          <button class="wa-rail__btn" type="button" data-demo="El menú de WhatsApp es decorativo en el simulador." aria-label="Menú (demostración)"><span class="ico" data-icon="menu"></span></button>
+          <button class="wa-rail__btn is-active" type="button" data-demo="Los chats son la sección activa del simulador." aria-label="Chats"><span class="ico" data-icon="waChats"></span><span class="wa-rail__badge">1</span></button>
+          <button class="wa-rail__btn" type="button" data-demo="Llamadas es decorativo en el simulador." aria-label="Llamadas (demostración)"><span class="ico" data-icon="phone"></span></button>
+          <button class="wa-rail__btn" type="button" data-demo="Estados es decorativo en el simulador." aria-label="Estados (demostración)"><span class="ico" data-icon="waStatus"></span></button>
+          <button class="wa-rail__btn" type="button" data-demo="Comunidades es decorativo en el simulador." aria-label="Comunidades (demostración)"><span class="ico" data-icon="waCommunity"></span></button>
+          <span class="wa-rail__spacer"></span>
+          <button class="wa-rail__btn" type="button" data-demo="Destacados es decorativo en el simulador." aria-label="Destacados (demostración)"><span class="ico" data-icon="star"></span></button>
+          <button class="wa-rail__btn" type="button" data-demo="Archivados es decorativo en el simulador." aria-label="Archivados (demostración)"><span class="ico" data-icon="archive"></span></button>
+          <button class="wa-rail__btn" type="button" data-demo="Ajustes es decorativo en el simulador." aria-label="Ajustes (demostración)"><span class="ico" data-icon="settings"></span></button>
+          <span class="wa-rail__me" aria-hidden="true">OH</span>
+        </nav>
+        <div class="wa-list-pane pane pane--list">
+          <div class="wa-list-head">
+            <h2>Chats</h2>
+            <div class="wa-list-head__actions">
+              <button type="button" data-demo="Nuevo chat está desactivado en el simulador." aria-label="Nuevo chat (demostración)"><span class="ico" data-icon="pencilSquare"></span></button>
+              <button type="button" data-demo="El filtro es decorativo en el simulador." aria-label="Filtros (demostración)"><span class="ico" data-icon="waFilter"></span></button>
+            </div>
+          </div>
+          <div class="wa-search" role="search" aria-label="Buscar chats (demostración)">
+            <span class="ico ico--sm" data-icon="search" aria-hidden="true"></span>
+            <span class="wa-search__placeholder">Buscar o iniciar un chat nuevo</span>
+          </div>
+          <button class="wa-archived" type="button" data-demo="Archivados es decorativo en el simulador.">
+            <span class="ico" data-icon="archive" aria-hidden="true"></span>
+            <span class="wa-archived__label">Archivados</span>
+            <span class="wa-archived__count">2</span>
+          </button>
+          <div class="case-list" id="wa-list" aria-label="Conversaciones de WhatsApp de entrenamiento"></div>
+          <div class="wa-list-foot"><span class="pane-progress" id="wa-progress">0 de 5</span></div>
+        </div>
+        <div class="wa-chat-pane pane pane--detail" id="wa-detail">
+          <div class="empty-state">
+            <span class="empty-state__icon" aria-hidden="true">💬</span>
+            <h2>Elige un chat</h2>
+            <p>Fíjate en el número, el contexto y cualquier pedido de dinero, claves o datos.</p>
+          </div>
+        </div>
+      </div>
+      <footer class="legal-footer">Material educativo. Marcas usadas solo con fines pedagógicos. Nada se envía a ningún servidor.</footer>
+    </section>
+
+    <!-- ══════════════ INSTAGRAM ══════════════ -->
+    <section class="skin skin--instagram" id="panel-instagram" data-canal="instagram" data-vista="lista" role="tabpanel" aria-labelledby="tab-instagram" hidden>
+      <div class="ig-app app-shell">
+        <div class="ig-browser" aria-hidden="true">
+          <span class="ig-browser__nav">
+            <span class="ig-browser__btn" data-icon="back"></span>
+            <span class="ig-browser__btn is-dim" data-icon="fwd"></span>
+            <span class="ig-browser__btn" data-icon="reload"></span>
+          </span>
+          <span class="ig-browser__bar">
+            <span class="ig-browser__tune" data-icon="tune"></span>
+            <span class="ig-browser__url">instagram.com/direct/inbox/</span>
+          </span>
+          <span class="ig-browser__right">
+            <span class="ig-browser__btn" data-icon="download"></span>
+            <span class="ig-browser__btn" data-icon="star"></span>
+            <span class="ig-browser__me">a</span>
+            <span class="ig-browser__btn" data-icon="moreV"></span>
+          </span>
+        </div>
+        <nav class="ig-rail" aria-label="Navegación de Instagram (demostración)">
+          <span class="ig-rail__logo" aria-hidden="true" data-icon="igLogo"></span>
+          <button class="ig-rail__btn" type="button" data-demo="Inicio es decorativo en el simulador." aria-label="Inicio (demostración)"><span class="ico" data-icon="igHome"></span></button>
+          <button class="ig-rail__btn" type="button" data-demo="Reels es decorativo en el simulador." aria-label="Reels (demostración)"><span class="ico" data-icon="igReels"></span></button>
+          <button class="ig-rail__btn is-active" type="button" data-demo="Los mensajes son la sección activa del simulador." aria-label="Mensajes"><span class="ico" data-icon="paperPlaneLine"></span><span class="ig-rail__badge">1</span></button>
+          <button class="ig-rail__btn" type="button" data-demo="Buscar es decorativo en el simulador." aria-label="Buscar (demostración)"><span class="ico" data-icon="search"></span></button>
+          <button class="ig-rail__btn" type="button" data-demo="Notificaciones es decorativo en el simulador." aria-label="Notificaciones (demostración)"><span class="ico" data-icon="igHeart"></span></button>
+          <span class="ig-rail__me avc-4" aria-hidden="true">a</span>
+          <button class="ig-rail__btn" type="button" data-demo="Threads es decorativo en el simulador." aria-label="Threads (demostración)"><span class="ico" data-icon="igThreads"></span></button>
+          <button class="ig-rail__btn" type="button" data-demo="El menú es decorativo en el simulador." aria-label="Menú (demostración)"><span class="ico" data-icon="menu"></span></button>
+        </nav>
+        <div class="ig-list-pane pane pane--list">
+          <div class="ig-list-head">
+            <div class="ig-account">
+              <strong>taller.ojo.halcon</strong>
+              <span class="ico ico--sm" data-icon="chevDown" aria-hidden="true"></span>
+            </div>
+            <button class="ig-newmsg" type="button" data-demo="Nuevo mensaje está desactivado en el simulador." aria-label="Nuevo mensaje (demostración)"><span class="ico" data-icon="pencilSquare"></span></button>
+          </div>
+          <div class="ig-search" role="search" aria-label="Buscar en mensajes (demostración)">
+            <span class="ico ico--sm" data-icon="search" aria-hidden="true"></span>
+            <span>Buscar</span>
+          </div>
+          <div class="ig-notes" aria-hidden="true">
+            <div class="ig-note">
+              <span class="ig-note__bubble">Novedades...</span>
+              <span class="ig-note__avatar avc-4">TO</span>
+              <span class="ig-note__name">Tu nota</span>
+            </div>
+            <div class="ig-note">
+              <span class="ig-note__bubble">Hoy toca detectar phishing</span>
+              <span class="ig-note__avatar avc-1">SM</span>
+              <span class="ig-note__name">Sofía M.</span>
+            </div>
+            <div class="ig-note">
+              <span class="ig-note__bubble">¿Viste el caso nuevo?</span>
+              <span class="ig-note__avatar avc-2">VR</span>
+              <span class="ig-note__name">Vale R.</span>
+            </div>
+            <div class="ig-note">
+              <span class="ig-note__bubble">Bienvenidos al taller</span>
+              <span class="ig-note__avatar avc-5">BD</span>
+              <span class="ig-note__name">Benja</span>
+            </div>
+          </div>
+          <div class="ig-messages-head">
+            <h2>Mensajes</h2>
+            <button class="ig-requests" type="button" data-demo="Las solicitudes son parte de la simulación.">Solicitudes</button>
+          </div>
+          <div class="case-list" id="ig-list" aria-label="Mensajes de Instagram de entrenamiento"></div>
+          <div class="ig-list-foot"><span class="pane-progress" id="ig-progress">0 de 5</span></div>
+        </div>
+        <div class="ig-detail-pane pane pane--detail" id="ig-detail">
+          <div class="ig-empty">
+            <div class="ig-empty__top"><span class="ig-empty__expand" data-icon="igExpand" aria-hidden="true"></span></div>
+            <div class="ig-empty__body">
+              <span class="ig-empty__icon" aria-hidden="true" data-icon="igPlaneCircle"></span>
+              <h2>Tus mensajes</h2>
+              <p>Envía fotos y mensajes privados a un amigo o un grupo.</p>
+              <button class="ig-empty__btn" type="button" data-demo="Enviar mensaje está desactivado en el simulador: elige una conversación de la lista.">Enviar mensaje</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <footer class="legal-footer">Material educativo. Marcas usadas solo con fines pedagógicos. Nada se envía a ningún servidor.</footer>
+    </section>
+
+    <!-- ══════════════ FREE FIRE ══════════════ -->
+    <section class="skin skin--freefire" id="panel-freefire" data-canal="freefire" data-vista="lista" role="tabpanel" aria-labelledby="tab-freefire" hidden>
+      <div class="ff-app app-shell">
+        <div class="ff-overlay-head">
+          <button class="ff-back" type="button" data-volver aria-label="Volver a la lista de conversaciones"><span class="ico" data-icon="back"></span></button>
+          <div class="ff-overlay-title">
+            <span class="ff-overlay-title__icon" aria-hidden="true"><span class="ico" data-icon="ffChat"></span></span>
+            <span>Chat</span>
+          </div>
+          <div class="ff-overlay-head__right">
+            <span class="pane-progress" id="ff-progress">0 de 4</span>
+            <button class="ff-close" type="button" data-demo="El chat de entrenamiento no se cierra: elige otra conversación en la lista." aria-label="Cerrar chat (demostración)"><span class="ico" data-icon="close"></span></button>
+          </div>
+        </div>
+        <div class="ff-list-pane pane pane--list">
+          <div class="ff-side-tabs" aria-hidden="true">
+            <span class="ff-side-tab">Clan</span>
+            <span class="ff-side-tab">Escuadra</span>
+          </div>
+          <div class="case-list" id="ff-list" aria-label="Eventos y avisos de Free Fire de entrenamiento"></div>
+        </div>
+        <div class="ff-detail-pane pane pane--detail" id="ff-detail">
+          <div class="empty-state empty-state--dark">
+            <span class="empty-state__icon" aria-hidden="true">🎮</span>
+            <h2>Selecciona una conversación</h2>
+            <p>Ningún premio real se reclama con tu contraseña ni con datos de tarjeta.</p>
+          </div>
+        </div>
+      </div>
+      <footer class="legal-footer">Material educativo. Marcas usadas solo con fines pedagógicos. Nada se envía a ningún servidor.</footer>
+    </section>
+
+    <!-- ══════════════ BANCOESTADO ══════════════ -->
+    <section class="skin skin--bancoestado" id="panel-bancoestado" data-canal="bancoestado" data-vista="lista" role="tabpanel" aria-labelledby="tab-bancoestado" hidden>
+      <div class="be-app app-shell">
+        <div class="be-list-pane pane pane--list">
+          <header class="be-home-head">
+            <span class="be-logo be-logo--light">
+              <span class="be-logo__mark" aria-hidden="true"><span class="ico" data-icon="beMark"></span></span>
+              <span class="be-logo__word">BancoEstado</span>
+            </span>
+            <div class="be-home-head__icons">
+              <button type="button" data-demo="Las notificaciones son decorativas en el simulador." aria-label="Notificaciones (demostración)"><span class="ico" data-icon="bell"></span><span class="be-dot"></span></button>
+              <button type="button" data-demo="El menú es decorativo en el simulador." aria-label="Menú (demostración)"><span class="ico" data-icon="menu"></span></button>
+            </div>
+          </header>
+          <div class="be-list-body">
+            <div class="be-account-card">
+              <div class="be-account-card__top">
+                <span class="be-account-card__name">CuentaRUT <span class="be-account-card__num">00012345678</span></span>
+                <span class="be-account-card__share" aria-hidden="true" data-icon="share"></span>
+              </div>
+              <strong class="be-account-card__amount">$123.456</strong>
+              <span class="be-account-card__label">Saldo disponible</span>
+              <div class="be-account-card__mov"><span>Últimos movimientos</span><span class="be-account-card__chev" aria-hidden="true" data-icon="chevDown"></span></div>
+            </div>
+            <div class="be-list-heading">
+              <h2>Revisa estos avisos</h2>
+              <span class="pane-progress" id="be-progress">0 de 4</span>
+            </div>
+            <div class="case-list" id="be-list" aria-label="Avisos de BancoEstado de entrenamiento"></div>
+            <p class="be-list-foot">Datos de ejemplo · elige un aviso para revisarlo</p>
+          </div>
+          <nav class="be-bottom-nav" aria-label="Navegación de la app (demostración)">
+            <button class="is-active" type="button" data-demo="Inicio es la sección activa del simulador."><span class="ico" data-icon="beHome"></span><span>Inicio</span></button>
+            <button type="button" data-demo="Productos es decorativo en el simulador."><span class="ico" data-icon="beProducts"></span><span>Productos</span></button>
+            <button type="button" data-demo="Transferir es decorativo en el simulador."><span class="ico" data-icon="beTransfer"></span><span>Transferir</span></button>
+            <button type="button" data-demo="Pagar es decorativo en el simulador."><span class="ico" data-icon="bePay"></span><span>Pagar</span></button>
+            <button type="button" data-demo="PagoRUT es decorativo en el simulador."><span class="ico" data-icon="bePagoRut"></span><span>PagoRUT</span></button>
+          </nav>
+        </div>
+        <div class="be-detail-pane pane pane--detail" id="be-detail">
+          <div class="empty-state">
+            <span class="empty-state__icon" aria-hidden="true">🏦</span>
+            <h2>Selecciona un aviso</h2>
+            <p>Un banco real no te pide la clave por un enlace. Verifica siempre desde la app oficial.</p>
+          </div>
+        </div>
+      </div>
+      <footer class="legal-footer">Material educativo. Marcas usadas solo con fines pedagógicos. Nada se envía a ningún servidor.</footer>
+    </section>
+
+  </main>
+
+  <!-- ══════════════ MODAL DE BIENVENIDA ══════════════ -->
+  <div class="modal-layer modal-layer--welcome" id="welcome-modal" hidden>
+    <div class="modal-backdrop"></div>
+    <div class="modal-card welcome-card" role="dialog" aria-modal="true" aria-labelledby="welcome-title" aria-describedby="welcome-desc" tabindex="-1">
+      <div class="welcome-card__hero">
+        <span class="welcome-card__eye" aria-hidden="true">
+          <svg viewBox="0 0 80 80" focusable="false">
+            <circle cx="40" cy="40" r="35" fill="#0B1220" stroke="#F5B301" stroke-width="2.5"/>
+            <path d="M12 40c9-13 47-13 56 0-9 13-47 13-56 0Z" fill="#F5B301"/>
+            <circle cx="40" cy="40" r="10" fill="#0B1220"/>
+            <circle cx="40" cy="40" r="4" fill="#F5B301"/>
+            <path d="M40 6v6M40 68v6M6 40h6M68 40h6" stroke="#F5B301" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <p class="eyebrow">Taller de ciberseguridad · 10 a 17 años y adultos</p>
+        <h1 id="welcome-title">Bienvenido a <span>Ojo de Halcón Chile</span></h1>
+        <p id="welcome-desc">Vas a revisar <strong>34 casos ficticios</strong> en seis canales reales usados en Chile. Tu misión: decidir si cada mensaje es legítimo o phishing y descubrir la señal que lo delata.</p>
+      </div>
+
+      <div class="welcome-card__body">
+        <ul class="welcome-list">
+          <li><span aria-hidden="true">🧪</span><div><strong>Todo es sintético</strong><p>Correos, números, usuarios, cuentas y enlaces son inventados para el taller.</p></div></li>
+          <li><span aria-hidden="true">🔒</span><div><strong>Nada sale de tu computador</strong><p>No hay servidor, no hay registro y ningún dato se envía a internet.</p></div></li>
+          <li><span aria-hidden="true">🚫</span><div><strong>No escribas datos reales</strong><p>Los campos son de demostración y están bloqueados. No uses claves ni RUT verdaderos.</p></div></li>
+        </ul>
+
+        <div class="welcome-note">
+          <strong>Importante:</strong> las interfaces están recreadas con fines pedagógicos, con datos, cuentas y conversaciones ficticias. Es material de entrenamiento marcado en todo momento como simulación.
+        </div>
+
+        <div class="welcome-stats" aria-label="Contenido del taller">
+          <span><strong>34</strong> casos</span>
+          <span><strong>6</strong> canales</span>
+          <span><strong>0</strong> datos enviados</span>
+        </div>
+
+        <div class="welcome-card__actions">
+          <button class="btn btn--primary btn--welcome" id="btn-welcome-start" type="button">Aceptar y comenzar</button>
+          <p class="welcome-foot">Puedes reiniciar el puntaje cuando quieras. Tu avance se guarda solo en este navegador.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════ MODAL DE RETROALIMENTACIÓN ══════════════ -->
+  <div class="modal-layer" id="feedback-modal" hidden>
+    <div class="modal-backdrop" data-cerrar-modal="feedback"></div>
+    <div class="modal-card feedback-card" id="feedback-card" role="dialog" aria-modal="true" aria-labelledby="feedback-title" aria-describedby="feedback-subtitle" tabindex="-1">
+      <button class="modal-close" type="button" data-cerrar-modal="feedback" aria-label="Cerrar retroalimentación">✕</button>
+      <div class="feedback-card__head">
+        <span class="feedback-card__icon" id="feedback-icon" aria-hidden="true">✅</span>
+        <div>
+          <p class="eyebrow" id="feedback-kicker">Resultado del caso</p>
+          <h2 id="feedback-title">¡Acierto!</h2>
+          <p id="feedback-subtitle">Tu respuesta fue correcta.</p>
+        </div>
+      </div>
+
+      <div class="feedback-block feedback-block--signal">
+        <p class="feedback-block__label">La señal exacta</p>
+        <p id="feedback-signal"></p>
+      </div>
+
+      <div class="feedback-block feedback-block--tip">
+        <p class="feedback-block__label">Para recordar</p>
+        <p id="feedback-refuerzo"></p>
+      </div>
+
+      <div class="feedback-meta" id="feedback-meta"></div>
+
+      <div class="feedback-actions">
+        <button class="btn btn--primary" id="btn-feedback-next" type="button">Siguiente caso →</button>
+        <button class="btn btn--quiet" type="button" data-cerrar-modal="feedback">Cerrar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════ MODAL DE REINICIO ══════════════ -->
+  <div class="modal-layer" id="reset-modal" hidden>
+    <div class="modal-backdrop" data-cerrar-modal="reset"></div>
+    <div class="modal-card confirm-card" role="dialog" aria-modal="true" aria-labelledby="reset-title" aria-describedby="reset-desc" tabindex="-1">
+      <span class="confirm-card__icon" aria-hidden="true">↻</span>
+      <h2 id="reset-title">¿Reiniciar el simulador?</h2>
+      <p id="reset-desc">Se borrarán los aciertos y todas las respuestas. Los 34 casos volverán a estar disponibles para intentarlo de nuevo.</p>
+      <div class="confirm-card__actions">
+        <button class="btn btn--quiet" id="btn-reset-cancel" type="button">Cancelar</button>
+        <button class="btn btn--danger" id="btn-reset-confirm" type="button">Sí, reiniciar</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <noscript>
+    <div class="noscript">Este simulador necesita JavaScript activado para funcionar. No se envía ningún dato a un servidor.</div>
+  </noscript>
+
+  <script src="js/data/casos-gmail.js"></script>
+  <script src="js/data/casos-sms.js"></script>
+  <script src="js/data/casos-whatsapp.js"></script>
+  <script src="js/data/casos-instagram.js"></script>
+  <script src="js/data/casos-freefire.js"></script>
+  <script src="js/data/casos-bancoestado.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
