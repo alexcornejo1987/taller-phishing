@@ -1,0 +1,543 @@
+/* ============================================================
+   Piel Free Fire — ventana "Chat" dentro del juego
+   Recreación propia basada en la captura de referencia del taller.
+   Contactos, mensajes y enlaces son ficticios.
+   ============================================================ */
+
+body.skin-freefire {
+  --app-bg: #0d0b09;
+  --legal: #8e8677;
+}
+
+.skin--freefire {
+  --ff-line: #3d3324;
+  --ff-gold: #e7b23a;
+  --ff-orange: #f0a11a;
+  --ff-cream: #f4ead8;
+  --ff-muted: #b8aa90;
+  --ink: #f4ead8;
+  --muted: #b8aa90;
+  --border: #4a3b26;
+  --surface: #1f1a14;
+  --blue: #ffd166;
+  --red: #ff8f70;
+  --verdict-bg: #0f0d0b;
+  --verdict-border: #3a3023;
+  --training-ink: #b8aa90;
+  color: #f4ead8;
+}
+
+.ff-app {
+  position: relative;
+  grid-template-columns: 356px minmax(0, 1fr);
+  grid-template-rows: 54px minmax(0, 1fr);
+  border-color: #3a3023;
+  background:
+    radial-gradient(520px 360px at 62% 34%, rgba(255, 150, 40, 0.2), transparent 70%),
+    radial-gradient(700px 300px at 50% 110%, rgba(120, 90, 50, 0.18), transparent 70%),
+    linear-gradient(180deg, #1c1815 0%, #0e0c0a 55%, #16120e 100%);
+  color: #f4ead8;
+}
+
+.ff-app::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20800%20520'%3E%3Cdefs%3E%3ClinearGradient%20id='sky'%20x1='0'%20y1='0'%20x2='0'%20y2='1'%3E%3Cstop%20offset='0'%20stop-color='%23231d17'/%3E%3Cstop%20offset='1'%20stop-color='%230d0b09'/%3E%3C/linearGradient%3E%3CradialGradient%20id='sun'%20cx='50%25'%20cy='50%25'%20r='50%25'%3E%3Cstop%20offset='0'%20stop-color='%23ff9a2e'%20stop-opacity='.4'/%3E%3Cstop%20offset='1'%20stop-color='%23ff9a2e'%20stop-opacity='0'/%3E%3C/radialGradient%3E%3C/defs%3E%3Crect%20width='800'%20height='520'%20fill='url(%23sky)'/%3E%3Ccircle%20cx='470'%20cy='210'%20r='230'%20fill='url(%23sun)'/%3E%3Cpath%20d='M0%20360%2090%20330%20170%20348%20250%20318%20330%20342%20420%20312%20500%20336%20590%20300%20680%20330%20800%20306v214H0z'%20fill='%231a1511'/%3E%3Cpath%20d='M0%20420c60-18%20120-22%20190-8%2080%2016%20150-10%20230-6%2090%204%20140%2026%20220%2018%2060-6%20110-20%20160-26v122H0z'%20fill='%23110e0b'/%3E%3Cg%20fill='%230b0907'%20opacity='.9'%3E%3Ccircle%20cx='505'%20cy='262'%20r='26'/%3E%3Cpath%20d='M470%20300c8-22%2020-34%2035-38l-6-26%2020-12%2010%2024%2018%2010%208%2034%2026%2046h-44l-14%2074h-32l-8-70-36-14z'/%3E%3Cpath%20d='M520%20318l52-34%2010%206-46%2044z'/%3E%3Cpath%20d='M446%20382l-34%2076%2012%206%2044-76z'/%3E%3C/g%3E%3Cg%20fill='%230d0b09'%20opacity='.8'%3E%3Ccircle%20cx='220'%20cy='296'%20r='18'/%3E%3Cpath%20d='M196%20326c6-16%2016-26%2024-28l-4-20%2014-8%208%2018%2012%208%206%2024%2016%2034h-30l-8%2050h-24l-6-50-24-10z'/%3E%3C/g%3E%3Ccircle%20cx='428'%20cy='150'%20r='2'%20fill='%23ffb15c'%20opacity='.6'/%3E%3Ccircle%20cx='610'%20cy='110'%20r='1.6'%20fill='%23ffb15c'%20opacity='.5'/%3E%3Ccircle%20cx='340'%20cy='90'%20r='1.4'%20fill='%23ffb15c'%20opacity='.4'/%3E%3C/svg%3E");
+  background-position: center;
+  background-size: cover;
+  opacity: 0.55;
+  pointer-events: none;
+}
+
+.ff-app > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* ---------- Cabecera blanca del chat ---------- */
+.ff-overlay-head {
+  z-index: 3;
+  display: flex;
+  grid-column: 1 / -1;
+  grid-row: 1;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 0 8px 0 18px;
+  background: #f3f3f3;
+  border-bottom: 2px solid #d7a32a;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+}
+
+.ff-overlay-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #262626;
+  font-size: 1.32rem;
+  font-weight: 600;
+  letter-spacing: 0.005em;
+}
+
+.ff-back {
+  display: none;
+  flex: 0 0 36px;
+  width: 36px;
+  height: 36px;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: #2a2a2a;
+}
+
+.ff-back .ico {
+  width: 22px;
+  height: 22px;
+}
+
+.ff-overlay-title__icon {
+  display: inline-grid;
+  width: 30px;
+  height: 28px;
+  place-items: center;
+  color: #2a2a2a;
+}
+
+.ff-overlay-title__icon .ico {
+  width: 28px;
+  height: 28px;
+}
+
+.ff-overlay-head__right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.ff-overlay-head .pane-progress {
+  border: 1px solid #d8d8d8;
+  background: #f8f8f8;
+  color: #5a5a5a;
+  font-size: 0.62rem;
+  letter-spacing: 0.02em;
+}
+
+.ff-close {
+  display: grid;
+  width: 42px;
+  height: 38px;
+  margin: 5px 2px;
+  place-items: center;
+  border: 0;
+  border-radius: 2px;
+  background: linear-gradient(180deg, #ef9a22 0%, #dc7f12 100%);
+  color: #ffffff;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.18);
+}
+
+.ff-close:hover {
+  filter: brightness(1.07);
+}
+
+.ff-close .ico {
+  width: 24px;
+  height: 24px;
+}
+
+.ff-close .ico-svg {
+  stroke-width: 2.4;
+}
+
+/* ---------- Columna izquierda: Clan / Escuadra + contactos ---------- */
+.ff-list-pane {
+  grid-column: 1;
+  grid-row: 2;
+  background: rgba(50, 50, 50, 0.94);
+  border-right: 1px solid rgba(0, 0, 0, 0.45);
+}
+
+.ff-side-tabs {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 22px 26px 14px;
+}
+
+.ff-side-tab {
+  color: #e9e9e9;
+  font-size: 1.24rem;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  line-height: 1.45;
+}
+
+.ff-row {
+  align-items: center;
+  gap: 12px;
+  min-height: 68px;
+  padding: 10px 18px 10px 24px;
+  border: 0;
+  background: transparent;
+  color: #f2f2f2;
+}
+
+.ff-row:hover {
+  background: rgba(255, 255, 255, 0.055);
+}
+
+.ff-row.is-active {
+  background: rgba(255, 255, 255, 0.07);
+  box-shadow: inset 0 0 0 1px var(--ff-gold);
+}
+
+.ff-row.is-active::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 5px;
+  background: var(--ff-gold);
+}
+
+.ff-row.is-resolved {
+  background-image: none;
+}
+
+.ff-avatar {
+  position: relative;
+  display: grid;
+  flex: 0 0 46px;
+  width: 46px;
+  height: 46px;
+  place-items: center;
+  border: 1px solid rgba(231, 178, 58, 0.72);
+  border-radius: 3px;
+  background: linear-gradient(135deg, #5a4a2c, #241d12);
+  color: #ffe9b0;
+  font-size: 0.76rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+}
+
+.ff-avatar--system {
+  background: linear-gradient(135deg, #b98a2c, #6e4d16);
+  color: #fff6df;
+}
+
+.ff-online {
+  position: absolute;
+  right: -3px;
+  bottom: -3px;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: #ffb400;
+  box-shadow: 0 0 0 2px #323232;
+}
+
+.ff-row .case-row__name {
+  color: #f4f4f4;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.ff-row .case-row__time {
+  color: #c4c4c4;
+  font-size: 0.64rem;
+  font-weight: 500;
+}
+
+.ff-row .case-row__snippet {
+  color: #c9c9c9;
+  font-size: 0.72rem;
+  line-height: 1.35;
+}
+
+.ff-row.is-read .case-row__name {
+  color: #dcdcdc;
+  font-weight: 500;
+}
+
+.ff-row .case-row__foot {
+  margin-top: 4px;
+}
+
+.ff-row .case-status--ok {
+  background: rgba(37, 211, 102, 0.18);
+  color: #9be7ad;
+}
+
+.ff-row .case-status--bad {
+  background: rgba(255, 120, 90, 0.18);
+  color: #ffb3a0;
+}
+
+/* ---------- Conversación ---------- */
+.ff-detail-pane {
+  grid-column: 2;
+  grid-row: 2;
+  background: rgba(16, 14, 12, 0.42);
+}
+
+.ff-detail-pane .empty-state--dark {
+  color: #cfc6b6;
+}
+
+.ff-chat-view {
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+}
+
+.ff-thread {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  padding: 24px clamp(16px, 4vw, 46px) 18px;
+}
+
+.ff-bubble-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  max-width: 84%;
+  margin-bottom: 14px;
+}
+
+.ff-bubble-row--out {
+  align-self: flex-end;
+  flex-direction: row-reverse;
+}
+
+.ff-bubble-row__avatar {
+  display: grid;
+  flex: 0 0 42px;
+  width: 42px;
+  height: 42px;
+  place-items: center;
+  border: 1px solid rgba(231, 178, 58, 0.85);
+  border-radius: 2px;
+  background: linear-gradient(135deg, #4b3c24 0%, #221a10 100%);
+  color: #ffe9b0;
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+}
+
+.ff-bubble-row__avatar--yo {
+  background: linear-gradient(135deg, #8a6a26, #3d2d10);
+}
+
+.ff-bubble-col {
+  min-width: 0;
+}
+
+.ff-bubble-meta {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin-bottom: 4px;
+  color: #c9c0b1;
+  font-size: 0.66rem;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.ff-bubble-meta strong {
+  overflow: hidden;
+  color: #f1e9da;
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-overflow: ellipsis;
+}
+
+.ff-bubble-row--out .ff-bubble-meta {
+  justify-content: flex-end;
+}
+
+.ff-bubble {
+  width: fit-content;
+  max-width: 100%;
+  padding: 9px 14px;
+  border: 1px solid rgba(231, 178, 58, 0.3);
+  border-radius: 2px;
+  background: linear-gradient(180deg, rgba(139, 122, 81, 0.94) 0%, rgba(102, 88, 57, 0.96) 100%);
+  color: #fff8e9;
+  font-size: 0.86rem;
+  line-height: 1.42;
+  overflow-wrap: anywhere;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.32);
+}
+
+.ff-bubble-row--out .ff-bubble {
+  background: linear-gradient(180deg, rgba(153, 131, 82, 0.96) 0%, rgba(112, 94, 58, 0.96) 100%);
+}
+
+.ff-bubble p {
+  margin: 0;
+  white-space: pre-line;
+}
+
+.ff-bubble .msg-link {
+  color: #ffe9a8;
+  font-weight: 600;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 2px;
+}
+
+.ff-composer {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: stretch;
+  margin: 0 clamp(10px, 3vw, 30px) 4px;
+  border: 2px solid #17130e;
+  background: #e9e7e8;
+}
+
+.ff-composer__field {
+  display: flex;
+  flex: 1 1 auto;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 20px;
+  background: linear-gradient(180deg, #f5f5f5 0%, #e5e3e4 100%);
+  color: #8f8c8e;
+  font-size: 0.92rem;
+}
+
+.ff-composer__send {
+  display: grid;
+  flex: 0 0 clamp(104px, 24%, 190px);
+  place-items: center;
+  background: linear-gradient(180deg, #ffc41c 0%, #ffab00 100%);
+  color: #3a2a00;
+  font-size: 1rem;
+  font-weight: 800;
+  letter-spacing: 0.01em;
+}
+
+.ff-detail .training-mark {
+  margin: 10px clamp(14px, 3vw, 32px) 8px;
+  border-color: rgba(231, 178, 58, 0.25);
+  background: rgba(0, 0, 0, 0.2);
+}
+
+.ff-detail .verdict-bar {
+  margin-top: auto;
+  box-shadow: 0 -12px 26px rgba(0, 0, 0, 0.28);
+}
+
+.ff-detail .resolved-banner {
+  margin: 12px clamp(14px, 3vw, 32px) 12px;
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.ff-detail .resolved-banner p {
+  color: #cfc6b6;
+}
+
+.ff-detail .resolved-banner__btn {
+  color: #ffd166;
+}
+
+@media (max-width: 1100px) {
+  .ff-app {
+    grid-template-columns: 310px minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 900px) {
+  .ff-app {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto;
+  }
+
+  .skin--freefire[data-vista="detalle"] .ff-back {
+    display: grid;
+  }
+
+  .ff-overlay-head {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .ff-list-pane,
+  .ff-detail-pane {
+    grid-column: 1;
+    grid-row: auto;
+  }
+
+  .ff-list-pane {
+    border-right: 0;
+    background: #323232;
+  }
+
+  .ff-chat-view {
+    min-height: calc(100dvh - var(--chrome-h) - 140px);
+  }
+
+  .ff-bubble-row {
+    max-width: 92%;
+  }
+}
+
+@media (max-width: 700px) {
+  .ff-app {
+    grid-template-rows: auto;
+  }
+
+  .ff-overlay-head {
+    padding-left: 14px;
+  }
+
+  .ff-overlay-title {
+    font-size: 1.15rem;
+  }
+
+  .ff-close {
+    width: 38px;
+    height: 34px;
+  }
+
+  .ff-side-tabs {
+    padding: 16px 18px 10px;
+  }
+
+  .ff-row {
+    min-height: 62px;
+    padding: 9px 14px 9px 18px;
+  }
+
+  .ff-thread {
+    padding: 16px 12px 12px;
+  }
+
+  .ff-bubble {
+    font-size: 0.84rem;
+  }
+
+  .ff-bubble-row__avatar {
+    flex-basis: 34px;
+    width: 34px;
+    height: 34px;
+    font-size: 0.6rem;
+  }
+
+  .ff-composer {
+    margin-left: 8px;
+    margin-right: 8px;
+  }
+
+  .ff-composer__field {
+    padding: 0 14px;
+    font-size: 0.86rem;
+  }
+
+  .ff-composer__send {
+    flex-basis: 96px;
+    font-size: 0.92rem;
+  }
+}
